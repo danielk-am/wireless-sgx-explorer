@@ -53,7 +53,7 @@ jobs:
           cache-to: type=gha,scope=public,mode=max
       - name: Container healthcheck smoke test
         run: |
-          cid=$(docker run -d --rm wireless-sgx-explorer:ci)
+          cid=$(docker run -d -e ALLOWED_HOSTS=localhost,127.0.0.1,[::1] wireless-sgx-explorer:ci)
           trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
           for i in $(seq 1 20); do
             if docker exec "$cid" node -e "fetch('http://127.0.0.1:3000/healthz').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"; then
